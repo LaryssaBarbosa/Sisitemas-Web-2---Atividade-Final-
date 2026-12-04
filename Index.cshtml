@@ -1,0 +1,42 @@
+﻿
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow p-4">
+                <h2 class="text-center mb-4">Sistema de Produtos</h2>
+                <h4 class="text-center mb-4">Login</h4>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Usuário</label>
+                        <input type="text" class="form-control"
+                               name="Nome" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control"
+                               name="Senha" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Entrar
+                    </button>
+                    @if (!string.IsNullOrEmpty(Model.Mensagem))
+
+                    {
+                        <div class="alert alert-info mt-3">
+                            @Model.Mensagem
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
